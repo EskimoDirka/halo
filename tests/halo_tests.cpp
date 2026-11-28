@@ -119,6 +119,15 @@ private slots:
         QVERIFY(!parseStatus(reply(Command::Battery, "325C01")).valid);
     }
 
+    // During a pack swap the headset reports ff, which means no reading.
+    void missingBatteryReadsAsUnknown()
+    {
+        const Status status = parseStatus(statusReport(0x22, false, 1, 0xff, 0xff));
+        QVERIFY(status.valid);
+        QCOMPARE(status.headsetBattery, -1);
+        QCOMPARE(status.spareBattery, -1);
+    }
+
     // The real status block CORE logged, profile 1 active, Voice Prompts off.
     void parsesTheCapturedStatus()
     {

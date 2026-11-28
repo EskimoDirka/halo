@@ -86,8 +86,11 @@ Status parseStatus(const QByteArray &report) {
         return status;
     status.volumeRaw = quint8(p[0]);
     status.bluetooth = quint8(p[4]) != 0;
-    status.headsetBattery = quint8(p[5]);
-    status.spareBattery = quint8(p[6]);
+    // A level above 100 means no reading: the headset sends ff while a pack
+    // is being swapped. Keep that as unknown rather than showing 255%.
+    auto level = [](char byte) { const int v = quint8(byte); return v <= 100 ? v : -1; };
+    status.headsetBattery = level(p[5]);
+    status.spareBattery = level(p[6]);
     status.activeProfile = quint8(p[Active]);
     for (int profile = 0; profile < Profiles; ++profile)
         for (int field = 0; field < FieldCount; ++field)

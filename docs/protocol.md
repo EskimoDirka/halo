@@ -75,10 +75,19 @@ Payload, 51 bytes:
 | 2–3 | `00 01` | unknown |
 | 4 | `01` | Bluetooth on |
 | 5 | `32` | headset battery % |
-| 6 | `5c` | spare pack (charging in the base) %; it wanders slightly |
+| 6 | `5c` | spare pack (charging in the base) %; it wanders slightly; see below |
 | 7 | `01` | unknown |
 | 8 + 8 × (n − 1) | 8 bytes | profile n's record (below) |
 | 48 | `01` | active profile, 1–5 |
+
+Both battery bytes read `ff` for a second or two while a pack is swapped;
+halo treats anything above 100 as no reading.
+
+The spare byte doesn't show whether the base can see the pack in it. On
+2026-11-28 a pack the base wouldn't light or charge (it ran the headset at
+20%) sat in the base, and the byte kept reporting 90–96%, unchanged when the
+pack was pulled out and put back. So it can't be used to tell a bad pack or
+slot.
 
 Profile record: `?? balance prompts eq mic enc sidetone sidetone-level`, for
 example `01 0A 00 01 03 01 00 02`. The first byte was `01` in every profile.
