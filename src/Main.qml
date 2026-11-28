@@ -73,7 +73,7 @@ ApplicationWindow {
     Shortcut { sequence: "4"; context: Qt.ApplicationShortcut; onActivated: headset.setActiveProfile(4) }
     Shortcut { sequence: "5"; context: Qt.ApplicationShortcut; onActivated: headset.setActiveProfile(5) }
     Shortcut { sequences: [StandardKey.Undo]; context: Qt.ApplicationShortcut; onActivated: headset.undo() }
-    Shortcut { sequences: [StandardKey.Redo, "Ctrl+Shift+Z"]; context: Qt.ApplicationShortcut; onActivated: headset.redo() }
+    Shortcut { sequences: [StandardKey.Redo]; context: Qt.ApplicationShortcut; onActivated: headset.redo() }
 
     Connections {
         target: headset
